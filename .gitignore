@@ -1,0 +1,28 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints
+
+# Environment variables
+.env
+
+# VSCode settings
+.vscode/
+
+# Data and model files
+*.pkl
+*.csv
+models/
+
+# Virtual environments
+venv/
+ENV/
+.env/
+.venv/
