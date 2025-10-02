@@ -11,11 +11,9 @@ def main():
     print("Housing Price Prediction - Model Training")
     print("=" * 60)
     
-    # Initialize components
     preprocessor = DataPreprocessor()
     trainer = ModelTrainer()
     
-    # Load and preprocess data
     print("\n1. Loading data...")
     data = preprocessor.load_data('../housing.csv')
     
@@ -45,7 +43,6 @@ def main():
     print("\n8. Saving models...")
     trainer.save_models()
     
-    # Save the preprocessor for later use
     print("\n9. Saving preprocessor...")
     import joblib
     joblib.dump(preprocessor, 'models/preprocessor.pkl')
@@ -55,7 +52,6 @@ def main():
     print("Training completed successfully!")
     print("=" * 60)
     
-    # Display feature importance for Random Forest (usually most interpretable)
     print("\nFeature Importance (Random Forest):")
     feature_names = X.columns.tolist()
     importance_df = trainer.get_feature_importance("Random Forest", feature_names)

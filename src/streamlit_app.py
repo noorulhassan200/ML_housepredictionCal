@@ -4,15 +4,12 @@ import numpy as np
 import joblib
 import os
 import sys
-
-# Add current directory to path (we're already in backend)
 sys.path.append('.')
 
 def load_models_and_preprocessor():
     """Load trained models and preprocessor"""
     models = {}
     try:
-        # Load models from the src/models/ directory
         models["Decision Tree"] = joblib.load('models/decision_tree_model.pkl')
         models["Random Forest"] = joblib.load('models/random_forest_model.pkl')
         models["XGBoost"] = joblib.load('models/xgboost_model.pkl')
@@ -34,7 +31,6 @@ def main():
     st.title("🏠 California Housing Price Predictor")
     st.markdown("---")
     
-    # Load models
     models, preprocessor, performance = load_models_and_preprocessor()
     
     if models is None:
@@ -43,26 +39,20 @@ def main():
         st.info("Make sure you're running this from the src directory where the models folder exists.")
         return
     
-    # Sidebar for model selection and information
     st.sidebar.header("Model Selection")
     selected_model = st.sidebar.selectbox(
         "Choose a model:",
         ["Decision Tree", "Random Forest", "XGBoost"]
     )
-    
-    # Display model performance in sidebar
     st.sidebar.header("Model Performance")
     if performance and selected_model in performance:
         perf = performance[selected_model]
         st.sidebar.metric("Test MAE", f"${perf['test_mae']:,.0f}")
     
-    # Main content area
     st.header("Enter Housing Features")
     
-    # Create input fields for most important features
     col1_1, col1_2 = st.columns(2)
     
-    # Quick location selector
     st.write("**Quick Location Select:**")
     location_options = {
         "Custom": "Use manual coordinates below",
@@ -81,7 +71,6 @@ def main():
         help="Select a preset location or use Custom for manual coordinates"
     )
     
-    # Set default coordinates based on selection
     if selected_location != "Custom":
         default_lon, default_lat = location_options[selected_location]
     else:
@@ -163,25 +152,20 @@ def main():
             help="Average number of people per household"
         )
     
-    # Location Map
     st.subheader("📍 Location Preview")
     
-    # Create columns for map and summary
     map_col, summary_col = st.columns([2, 1])
     
     with map_col:
-        # Create map data
         map_data = pd.DataFrame({
             'lat': [latitude],
             'lon': [longitude]
         })
         
-        # Display map with the selected location
-        if -125 <= longitude <= -114 and 32 <= latitude <= 42:  # California bounds
+        if -125 <= longitude <= -114 and 32 <= latitude <= 42:  
             st.map(map_data, zoom=10)
             st.info(f"📍 **Selected Location**: {latitude:.4f}°N, {longitude:.4f}°W")
             
-            # Show location context
             if ocean_proximity == "NEAR BAY":
                 location_context = "🌊 Near San Francisco Bay area"
             elif ocean_proximity == "<1H OCEAN":
@@ -209,9 +193,7 @@ def main():
         st.write(f"   • Bedrooms ratio: {bedrooms_per_room:.2f}")
         st.write(f"   • People/household: {population_per_household:.1f}")
     
-    # Prediction button
     if st.button("🔮 Predict House Price", type="primary", use_container_width=True):
-        # Prepare input data with reduced feature set (matching training)
         input_data = {
             'longitude': longitude,
             'latitude': latitude,
@@ -224,13 +206,10 @@ def main():
         }
         
         try:
-            # Preprocess the input using reduced feature set
             processed_input = preprocessor.preprocess_single_prediction(input_data)
             
-            # Make prediction
             prediction = models[selected_model].predict(processed_input)[0]
             
-            # Display prediction
             st.success(f"Predicted House Price: **${prediction:,.0f}**")
             
             st.info(f"""
@@ -248,21 +227,17 @@ def main():
             st.error(f"Error making prediction: {e}")
             st.error("Please retrain the models using: `python train_models.py`")
     
-    # Display all model performances
     st.markdown("---")
     st.header("📊 Model Performance Comparison")
     
     if performance:
         perf_df = pd.DataFrame(performance).T
         perf_df = perf_df.round(4)
-        
-        # Create metrics column for MAE only
         st.subheader("MAE (Mean Absolute Error) - Test")
         for model_name in perf_df.index:
             mae = perf_df.loc[model_name, 'test_mae']
             st.metric(model_name, f"${mae:,.0f}")
         
-        # Show only MAE in performance table
         st.subheader("Model Performance - MAE Only")
         mae_df = perf_df[['test_mae']].rename(columns={'test_mae': 'Test MAE ($)'})
         st.dataframe(mae_df, use_container_width=True)

@@ -50,14 +50,11 @@ class ModelTrainer:
         """Train a model and evaluate its performance"""
         print(f"\nTraining {model_name}...")
         
-        # Train the model
         model.fit(X_train, y_train)
         
-        # Make predictions
         y_train_pred = model.predict(X_train)
         y_test_pred = model.predict(X_test)
         
-        # Calculate metrics
         train_rmse = np.sqrt(mean_squared_error(y_train, y_train_pred))
         test_rmse = np.sqrt(mean_squared_error(y_test, y_test_pred))
         train_r2 = r2_score(y_train, y_train_pred)
@@ -76,7 +73,6 @@ class ModelTrainer:
             'test_mae': test_mae
         }
         
-        # Print performance
         print(f"{model_name} Performance:")
         print(f"  Train RMSE: {train_rmse:.2f}")
         print(f"  Test RMSE:  {test_rmse:.2f}")
