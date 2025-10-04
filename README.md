@@ -2,24 +2,6 @@
 
 This project implements a complete machine learning pipeline for predicting California housing prices using three different algorithms: Decision Tree, Random Forest, and XGBoost. It includes a user-friendly Streamlit web interface for making predictions.
 
-## 📁 Project Structure
-
-```
-ML_Prog/
-├── backend/
-│   ├── housing.csv              # California housing dataset
-│   ├── data_preprocessor.py     # Data cleaning and preprocessing
-│   ├── model_trainer.py         # ML model implementations
-│   ├── train_models.py          # Main training script
-│   └── models/                  # Trained models (generated after training)
-│       ├── decision_tree_model.pkl
-│       ├── random_forest_model.pkl
-│       ├── xgboost_model.pkl
-│       ├── preprocessor.pkl
-│       └── model_performance.pkl
-|   └── streamlit_app.py 
-
-
 ## 🚀 Quick Start
 
 ### 1. Install Dependencies
@@ -48,7 +30,7 @@ This will:
 From the root directory:
 
 ```bash
-streamlit run frontend/streamlit_app.py
+streamlit run src/streamlit_app.py
 ```
 
 The app will open in your browser at `http://localhost:8501`
